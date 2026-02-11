@@ -1,4 +1,5 @@
 -- Monthly active users
+
 SELECT
     DATE_TRUNC('month', p.payment_date) AS month,
     COUNT(DISTINCT s.user_id) AS monthly_active_users

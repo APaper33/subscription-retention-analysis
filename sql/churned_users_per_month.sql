@@ -1,4 +1,5 @@
 -- Churned users per month
+
 WITH last_payment AS (
     SELECT
         s.user_id,
