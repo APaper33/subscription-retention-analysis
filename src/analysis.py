@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.ticker as mtick
 from sqlalchemy import create_engine
 
 # Connect to PostgreSQL 
@@ -75,6 +76,7 @@ df_mcr = pd.read_sql_query(query_mcr, engine)
 
 plt.figure()
 plt.plot(df_mcr["month"], df_mcr["monthly_churn_rate"])
+plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(1.0))
 plt.xticks(rotation=45, ha="right")
 plt.xlabel("Month")
 plt.ylabel("Monthly Churn Rate")
@@ -140,8 +142,10 @@ pivot = df_retention.pivot(
 )
 
 plt.figure()
-plt.imshow(pivot, aspect="auto")
-plt.colorbar(label="Retention Rate")
+im = plt.imshow(pivot, aspect="auto")
+cbar = plt.colorbar(im)
+cbar.set_label("Retention Rate")
+cbar.ax.yaxis.set_major_formatter(mtick.PercentFormatter(1.0))
 plt.xlabel("Months Since Start")
 plt.ylabel("Cohort Month")
 plt.title("Monthly Cohort Retention Heatmap")
@@ -189,6 +193,7 @@ df_nrr = pd.read_sql_query(query_nrr, engine)
 
 plt.figure()
 plt.plot(df_nrr["month"], df_nrr["nrr"])
+plt.gca().yaxis.set_major_formatter(mtick.PercentFormatter(1.0))
 plt.xticks(rotation=45, ha="right")
 plt.xlabel("Month")
 plt.ylabel("Net Revenue Retention")
