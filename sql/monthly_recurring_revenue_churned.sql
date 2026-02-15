@@ -1,5 +1,5 @@
--- MRR churned - Quanta revenue perdi ogni mese? 
--- MRR churned in un mese = revenue degli utenti che pagavano prima e non pagano più dopo quel mese
+-- MRR churned - How much revenue do you lose each month? 
+-- MRR churned in a month = revenue of users who paid before and no longer pay after that month
 
 WITH last_payment AS (
     SELECT

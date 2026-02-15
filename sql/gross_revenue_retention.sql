@@ -1,37 +1,7 @@
--- GRR - GRR misura quanta revenue trattieni dai clienti esistenti, ignorando: nuovi clienti, expansion
+-- GRR - it measures how much revenue you retain from existing customers, ignoring: new customers, expansion
 
 -- GRR(M) = (MRR_start − MRR_churned_M - MRR_downgrade) / MRR_start
 -- GRR(M) = (MRR(M-1) − MRR_churn(M) - MRR_downgrade) / MRR(M−1)
-
--- Tradotto: se all’inizio del mese avevo 100k e ne perdo 8k → GRR = 92%
--- GRR del mese M usa:
--- Denominatore → MRR all’inizio di M → che in pratica è MRR totale del mese M−1
--- Numeratore (perdita) → MRR churned durante M → cioè la revenue che smette di esistere a fine M
--- In questo caso MRR_downgrade = 0
-
--- Gross significa:
--- ignora tutto ciò che aumenta la revenue
--- considera solo ciò che perdi
--- Quindi:
--- downgrade → conta come perdita
--- churn → conta come perdita
--- upgrade → ignorato
--- nuovi clienti → ignorati
-
--- Definizione operativa
--- GRR indica quanta revenue ricorrente mantieni dai clienti esistenti in un periodo, 
--- ignorando qualsiasi crescita interna (upgrade, upsell).
--- Lettura diretta:
--- 100% → nessuna perdita di fatturato
--- 95% → perdi il 5% della revenue nel periodo
--- 90% → perdi il 10%; senza crescita esterna sei in declino rapido
--- Cosa sta dicendo davvero:
--- Misura quanto il prodotto riesce a trattenere valore
--- Isola solo le perdite (churn + downgrade)
--- Non può essere “salvata” da upsell o marketing
--- Come usarla:
--- GRR alta e stabile → prodotto solido
--- GRR bassa o volatile → problema strutturale (fit, pricing, qualità)
 
 WITH mrr AS (
     SELECT

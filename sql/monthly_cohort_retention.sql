@@ -1,3 +1,5 @@
+-- Monthly Cohort Retention
+
 WITH first_payment AS (
     SELECT
         s.user_id,

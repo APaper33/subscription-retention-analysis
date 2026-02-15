@@ -1,4 +1,4 @@
--- Monthly active users
+-- Monthly Active Users
 
 SELECT
     DATE_TRUNC('month', p.payment_date) AS month,

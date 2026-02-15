@@ -1,37 +1,7 @@
--- NRR - Domanda a cui risponde: Dai clienti che avevo all’inizio del mese, oggi fatturo di più o di meno?
--- A differenza della GRR: 
--- include expansion, downgrade, churn
--- esclude nuovi clienti
+-- NRR - it measures how much revenue you retain from existing customers, including expansion and excluding new customers
 
 -- NRR = (MRR start − MRR churned + MRR expansion) / MRR start
 -- NRR(M) = (MRR(M−1) − MRR_churn(M) + MRR_expansion(M)) / MRR(M−1)
-
--- Nel tuo dataset:
--- non hai piani che cambiano nel tempo
--- non hai upgrade/downgrade espliciti
--- Quindi:
--- expansion = 0
--- Risultato pratico: NRR = GRR
-
--- Questo non è un problema. È una limitazione dichiarabile nel README.
-
--- Definizione operativa
--- NRR indica se i clienti esistenti valgono più o meno nel tempo, considerando:
--- churn
--- downgrade
--- upgrade / expansion
--- Lettura diretta:
--- < 100% → perdi valore sui clienti esistenti
--- = 100% → mantieni esattamente lo stesso valore
--- > 100% → cresci senza nuovi clienti
--- Cosa sta dicendo davvero:
--- Misura la capacità di crescere dall’interno
--- Combina qualità del prodotto + pricing + upsell
--- È la metrica preferita da investitori e leadership
--- Come usarla:
--- NRR > 100% → crescita sana
--- NRR alta ma GRR bassa → crescita fragile
--- NRR alta e GRR alta → prodotto eccellente
 
 WITH mrr AS (
     SELECT

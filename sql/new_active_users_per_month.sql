@@ -1,4 +1,5 @@
--- New active users per month
+-- New Active Users per Month
+
 WITH first_payment AS (
     SELECT
         s.user_id,

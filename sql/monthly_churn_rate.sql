@@ -1,3 +1,5 @@
+-- Monthly Churn Rate
+
 WITH mau AS (
     SELECT
         DATE_TRUNC('month', p.payment_date) AS month,
