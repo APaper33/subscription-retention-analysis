@@ -1,4 +1,4 @@
-# Subscription Retention Analysis (PostgreSQL + Python)
+# Subscription Service Retention & Revenue Analysis (PostgreSQL + Python)
 
 ## Project Overview
 This project analyzes customer retention, churn and revenue dynamics for a subscription-based business. 
